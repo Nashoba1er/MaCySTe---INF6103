@@ -2,7 +2,7 @@
 
 > Projet de session — INF6103 Cybersécurité des infrastructures critiques  
 > École Polytechnique de Montréal — Automne 2026  
-> Groupe 10 : Nathan Fradet, Antoine Dumont, Michael Panov
+> Groupe 10 
 
 Ce dépôt contient les scripts d'attaque et les modifications de configuration
 développés dans le cadre du projet de session, réalisé sur le banc d'essai
