@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: macyste-opencpn-${opencpn_name}
+spec:
+  volumes:
+    - name: config
+      hostPath:
+        path: ${CONFIG_DIR}/opencpn/${opencpn_name}/opencpn.conf
+        type: File
+    - name: charts
+      hostPath:
+        path: ${CONFIG_DIR}/opencpn/charts
+        type: Directory
+  containers:
+    - name: opencpn
+      image: ${opencpn_image}
+      securityContext:
+        capabilities:
+          add:
+          - NET_ADMIN
+          - NET_RAW
+      env:
+      - { name: DISPLAY_X, value: "${opencpn_display_x}" }
+      - { name: DISPLAY_Y, value: "${opencpn_display_y}" }
+      - { name: VNC_HOST, value: "${vnc_host}" }
+      - { name: ASTERIX_HOST, value: "${asterix_host}" }
+      - { name: ASTERIX_PORT, value: "${asterix_port}" }
+      - { name: ASTERIX_ALLOWED_IPS, value: "10.1.5.2 10.1.5.3 10.1.5.4 10.1.5.5 10.1.5.6 10.1.5.7 10.1.5.8 10.1.5.10 10.1.5.12 10.1.5.13 10.1.5.16" }
+      - { name: NMEA_HOST, value: "${nmea_host}" }
+      - { name: NMEA_PORT, value: "${nmea_port}" }
+      - { name: NMEA_ALLOWED_IPS, value: "10.1.5.2 10.1.5.3 10.1.5.4 10.1.5.5 10.1.5.6 10.1.5.7 10.1.5.8 10.1.5.10 10.1.5.12 10.1.5.13 10.1.5.16" }
+      volumeMounts:
+      - { name: config, mountPath: /root/.opencpn/opencpn.conf, readOnly: true }
+      - { name: charts, mountPath: /opencpn-charts, readOnly: true }
